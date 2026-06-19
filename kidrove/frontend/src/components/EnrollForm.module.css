@@ -1,0 +1,209 @@
+.wrap {
+  background: var(--bg);
+  padding: 5.5rem 5vw;
+}
+
+.inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.tag {
+  font-size: .75rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--red);
+  font-weight: 500;
+  margin-bottom: .75rem;
+}
+
+.title {
+  font-family: var(--head);
+  font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -.03em;
+  line-height: 1.1;
+  margin-bottom: 1.1rem;
+}
+
+.desc {
+  font-size: .92rem;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 1.75rem;
+}
+
+.checks {
+  display: flex;
+  flex-direction: column;
+  gap: .7rem;
+}
+
+.checks p {
+  font-size: .88rem;
+  color: var(--muted);
+}
+
+.formBox {
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 18px;
+  padding: 2.25rem;
+}
+
+.formHead {
+  font-family: var(--head);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  margin-bottom: 1.75rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  margin-bottom: 1.1rem;
+}
+
+.field label {
+  font-size: .72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--muted);
+}
+
+.field input {
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 9px;
+  padding: .8rem .95rem;
+  color: var(--txt);
+  font-family: var(--body);
+  font-size: .97rem;
+  outline: none;
+  transition: border-color .2s, background .2s;
+}
+
+.field input::placeholder { color: rgba(255,255,255,.2) }
+
+.field input:focus {
+  border-color: var(--y);
+  background: rgba(255,224,64,.04);
+}
+
+.bad { border-color: var(--red) !important }
+
+.field span {
+  font-size: .75rem;
+  color: var(--red);
+}
+
+.serverErr {
+  font-size: .82rem;
+  color: var(--red);
+  background: rgba(255,92,87,.08);
+  border: 1px solid rgba(255,92,87,.2);
+  border-radius: 7px;
+  padding: .65rem .9rem;
+  margin-bottom: .9rem;
+}
+
+.btn {
+  width: 100%;
+  padding: .95rem;
+  background: var(--y);
+  color: var(--bg);
+  border: none;
+  border-radius: 9px;
+  font-family: var(--head);
+  font-size: .97rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  transition: transform .2s, box-shadow .2s;
+  margin-top: .4rem;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(255,224,64,.25);
+}
+
+.btn:disabled { opacity: .65; cursor: not-allowed }
+
+.spinner {
+  width: 15px;
+  height: 15px;
+  border: 2px solid rgba(9,13,31,.25);
+  border-top-color: var(--bg);
+  border-radius: 50%;
+  animation: spin .65s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin { to { transform: rotate(360deg) } }
+
+.fine {
+  font-size: .68rem;
+  color: var(--muted);
+  text-align: center;
+  margin-top: .9rem;
+  line-height: 1.5;
+}
+
+.success {
+  text-align: center;
+  padding: 1.5rem 0;
+}
+
+.successIcon { font-size: 2.8rem; margin-bottom: .75rem }
+
+.success h3 {
+  font-family: var(--head);
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -.03em;
+  margin-bottom: .6rem;
+}
+
+.success p {
+  font-size: .9rem;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+
+.success button {
+  background: none;
+  border: 1px solid rgba(255,255,255,.12);
+  color: var(--muted);
+  padding: .5rem 1rem;
+  border-radius: 7px;
+  font-family: var(--body);
+  font-size: .82rem;
+  cursor: pointer;
+  transition: border-color .2s, color .2s;
+}
+
+.success button:hover {
+  border-color: var(--y);
+  color: var(--y);
+}
+
+@media (max-width: 800px) {
+  .inner { grid-template-columns: 1fr; gap: 2.5rem }
+}
+
+@media (max-width: 520px) {
+  .wrap { padding: 4rem 6vw }
+  .formBox { padding: 1.6rem }
+}

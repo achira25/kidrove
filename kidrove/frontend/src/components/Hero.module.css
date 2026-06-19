@@ -1,0 +1,218 @@
+.wrap {
+  min-height: 100vh;
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 0 5vw;
+}
+
+.glow {
+  position: absolute;
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, rgba(255,224,64,.1) 0%, rgba(77,255,195,.05) 50%, transparent 70%);
+  top: -300px;
+  right: -250px;
+  border-radius: 50%;
+  pointer-events: none;
+  transition: transform 1s cubic-bezier(.25,.46,.45,.94);
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.75rem 0;
+  position: relative;
+  z-index: 5;
+}
+
+.logo {
+  font-family: var(--head);
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -.03em;
+}
+
+.logo em {
+  color: var(--y);
+  font-style: normal;
+}
+
+.navBtn {
+  background: var(--y);
+  color: var(--bg);
+  border: none;
+  padding: .55rem 1.1rem;
+  border-radius: 99px;
+  font-family: var(--body);
+  font-size: .85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.navBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255,224,64,.3);
+}
+
+.body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+  padding: 2rem 0 5rem;
+  position: relative;
+  z-index: 2;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: .75rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--muted);
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  background: var(--teal);
+  border-radius: 50%;
+  animation: blink 2s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%,100% { opacity: 1 }
+  50% { opacity: .4 }
+}
+
+.heading {
+  font-family: var(--head);
+  font-size: clamp(3.2rem, 5.5vw, 5.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.04em;
+  margin-bottom: 1.25rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.yellow { color: var(--y) }
+
+.sub {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--muted);
+  max-width: 400px;
+  margin-bottom: 2.25rem;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.cta {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  background: var(--y);
+  color: var(--bg);
+  border: none;
+  padding: .9rem 1.8rem;
+  border-radius: 8px;
+  font-family: var(--head);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(255,224,64,.25);
+}
+
+.cta span { transition: transform .2s }
+.cta:hover span { transform: translateX(4px) }
+
+.fee {
+  display: flex;
+  flex-direction: column;
+  gap: .15rem;
+}
+
+.fee strong {
+  font-family: var(--head);
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -.03em;
+}
+
+.fee span {
+  font-size: .7rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+
+.right {
+  position: relative;
+  height: 430px;
+}
+
+.card {
+  position: absolute;
+  top: var(--t);
+  left: var(--l);
+  transform: rotate(var(--r));
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 14px;
+  padding: 1.4rem;
+  width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+}
+
+.card span { font-size: 1.8rem }
+.card p { font-size: .9rem; line-height: 1.5; font-weight: 500 }
+
+.scroll {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  font-size: .65rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--muted);
+  padding-bottom: 1.5rem;
+}
+
+.scroll span {
+  display: block;
+  width: 36px;
+  height: 1px;
+  background: var(--muted);
+}
+
+@media (max-width: 860px) {
+  .body { grid-template-columns: 1fr }
+  .right { display: none }
+}
+
+@media (max-width: 520px) {
+  .wrap { padding: 0 6vw }
+  .row { flex-direction: column; align-items: flex-start; gap: 1rem }
+}

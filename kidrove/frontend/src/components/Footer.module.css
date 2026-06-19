@@ -1,0 +1,48 @@
+.wrap {
+  background: var(--bg2);
+  border-top: 1px solid rgba(255,255,255,.06);
+  padding: 2rem 5vw;
+}
+
+.inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.logo {
+  font-family: var(--head);
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -.03em;
+  display: block;
+  margin-bottom: .25rem;
+}
+
+.logo em { color: var(--y); font-style: normal }
+
+.line { font-size: .78rem; color: var(--muted) }
+
+.right { text-align: right }
+
+.right p {
+  font-size: .78rem;
+  color: var(--muted);
+  margin-bottom: .2rem;
+}
+
+.right a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color .15s;
+}
+
+.right a:hover { color: var(--y) }
+
+@media (max-width: 520px) {
+  .inner { flex-direction: column; align-items: flex-start }
+  .right { text-align: left }
+}

@@ -1,0 +1,109 @@
+.wrap {
+  background: var(--bg2);
+  padding: 5.5rem 5vw;
+}
+
+.inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.7fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.tag {
+  font-size: .75rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--y);
+  font-weight: 500;
+  margin-bottom: .75rem;
+}
+
+.title {
+  font-family: var(--head);
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -.03em;
+  line-height: 1.1;
+  margin-bottom: 1.25rem;
+}
+
+.reach {
+  font-size: .88rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.reach a {
+  color: var(--y);
+  text-decoration: none;
+}
+
+.reach a:hover { text-decoration: underline }
+
+.right {
+  border-top: 1px solid rgba(255,255,255,.07);
+}
+
+.item {
+  border-bottom: 1px solid rgba(255,255,255,.07);
+  overflow: hidden;
+}
+
+.q {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  text-align: left;
+  padding: 1.3rem 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--txt);
+  font-family: var(--body);
+  font-size: .97rem;
+  font-weight: 500;
+  line-height: 1.5;
+  transition: color .2s;
+}
+
+.q:hover { color: var(--y) }
+
+.q span {
+  font-size: 1.25rem;
+  font-weight: 300;
+  color: var(--muted);
+  min-width: 18px;
+  text-align: right;
+}
+
+.open .q span { color: var(--y) }
+
+.a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .35s ease, padding .35s ease;
+}
+
+.open .a {
+  max-height: 220px;
+  padding-bottom: 1.3rem;
+}
+
+.a p {
+  font-size: .9rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+@media (max-width: 800px) {
+  .inner { grid-template-columns: 1fr; gap: 2.5rem }
+}
+
+@media (max-width: 520px) {
+  .wrap { padding: 4rem 6vw }
+}

@@ -1,0 +1,30 @@
+.wrap {
+  background: var(--y);
+  overflow: hidden;
+  padding: .85rem 0;
+  white-space: nowrap;
+}
+
+.track {
+  display: inline-flex;
+  animation: roll 28s linear infinite;
+}
+
+.tag {
+  font-family: var(--head);
+  font-size: .82rem;
+  font-weight: 700;
+  color: var(--bg);
+  flex-shrink: 0;
+}
+
+.tag em {
+  font-style: normal;
+  opacity: .35;
+  margin: 0 1rem;
+}
+
+@keyframes roll {
+  from { transform: translateX(0) }
+  to { transform: translateX(-50%) }
+}
